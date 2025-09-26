@@ -1,0 +1,682 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+div#root {
+    max-width: 100%;
+    width: 100%;
+}
+
+/* LIGHT MODE (default) */
+html:not([data-theme='dark']) * {
+	scrollbar-width: thin;
+	scrollbar-color: #2563eb #e5e7eb;
+	/* thumb | track */
+}
+
+/* LIGHT MODE - WebKit (Chrome, Edge, Safari) */
+html:not([data-theme='dark']) *::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+html:not([data-theme='dark']) *::-webkit-scrollbar-track {
+	background: #e5e7eb;
+	/* light gray */
+}
+
+html:not([data-theme='dark']) *::-webkit-scrollbar-thumb {
+	background-color: #60a5fa;
+	/* indigo */
+	border-radius: 8px;
+	border: 2px solid #e5e7eb;
+}
+
+html:not([data-theme='dark']) *::-webkit-scrollbar-thumb:hover {
+	background-color: #60a5fa;
+}
+
+/* DARK MODE */
+html[data-theme='dark'] * {
+	scrollbar-width: thin;
+	scrollbar-color: #60a5fa #1f2937;
+	/* thumb | track */
+}
+
+/* DARK MODE - WebKit */
+html[data-theme='dark'] *::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+html[data-theme='dark'] *::-webkit-scrollbar-track {
+	background: #1f2937;
+	/* dark gray */
+}
+
+html[data-theme='dark'] *::-webkit-scrollbar-thumb {
+	background-color: #60a5fa;
+	/* blue-400 */
+	border-radius: 8px;
+	border: 2px solid #1f2937;
+}
+
+html[data-theme='dark'] *::-webkit-scrollbar-thumb:hover {
+	background-color: #3b82f6;
+}
+
+     /* Import Inter Font */
+        
+        /* Base styles for the light theme */
+        :root {
+            --color-bg-light: #f9fafb;
+            --color-bg-dark: #e0f2fe;
+            --color-text-primary: #1f2937;
+            --color-text-secondary: #4b5563;
+            --color-border: #e5e7eb;
+            --color-card-bg: rgba(255, 255, 255, 0.6);
+            --color-input-bg: #f9fafb;
+            --color-input-border: #e5e7eb;
+            --color-accent: #3b82f6;
+            --color-accent-hover: #2563eb;
+            --color-button-dark: #111827;
+            --color-button-dark-hover: #1f2937;
+            --color-chat-bg: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Dark theme override */
+        html[data-theme='dark'] {
+            --color-bg-light: #0f172a;
+            --color-bg-dark: #1f2937;
+            --color-text-primary: #ffffff;
+            --color-text-secondary: #9ca3af;
+            --color-border: #374151;
+            --color-card-bg: rgba(31, 41, 55, 0.6);
+            --color-input-bg: #374151;
+            --color-input-border: #4b5563;
+            --color-accent: #3b82f6;
+            --color-accent-hover: #2563eb;
+            --color-button-dark: #3b82f6;
+            --color-button-dark-hover: #2563eb;
+            --color-chat-bg: rgba(0, 0, 0, 0.2);
+        }
+
+        /* Utility classes */
+        .flex { display: flex; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+        .flex-col { flex-direction: column; }
+        .flex-1 { flex: 1 1 0%; }
+        .flex-shrink-0 { flex-shrink: 0; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .whitespace-pre-wrap { white-space: pre-wrap; }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+        .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
+        .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+        .transition-all { transition-property: all; transition-duration: 0.5s; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+        .animate-spin { animation: spin 1s linear infinite; }
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        
+        .backdrop-blur-lg { backdrop-filter: blur(10px); }
+        .disabled-opacity { opacity: 0.5; cursor: not-allowed; }
+
+        /* Main Root Container */
+        .app-root {
+            min-height: 100vh;
+            padding: 1rem;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(to bottom right, var(--color-bg-light), var(--color-bg-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Theme Toggler */
+        .theme-toggler {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem;
+            border-radius: 9999px; /* full circle */
+            color: var(--color-text-secondary);
+            transition: background-color 0.2s;
+            border: none;
+            background-color: rgba(229, 231, 235, 0.5); /* gray-200/50 */
+        }
+        .theme-toggler:hover {
+            background-color: rgba(209, 213, 219, 0.5); /* gray-300/50 */
+        }
+
+        html[data-theme='dark'] .theme-toggler {
+            background-color: rgba(31, 41, 55, 0.5); /* gray-800/50 */
+            color: var(--color-text-secondary);
+        }
+        html[data-theme='dark'] .theme-toggler:hover {
+            background-color: rgba(55, 65, 81, 0.5); /* gray-700/50 */
+        }
+        
+        /* Welcome Card */
+        .welcome-card {
+            width: 100%;
+            max-width: 512px;
+            margin: auto;
+            background-color: var(--color-card-bg);
+            border-radius: 1rem;
+            border: 1px solid var(--color-border);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.5s;
+        }
+
+        .logo-icon {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 0.5rem;
+            background: linear-gradient(to bottom right, #3b82f6, #4f46e5); /* blue-500 to indigo-600 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.875rem; /* 3xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            margin: 0 auto 1.5rem auto;
+        }
+
+        .card-title {
+            font-size: 1.875rem; /* 3xl */
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-subtitle {
+            color: var(--color-text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* Form Elements */
+        .input-group {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+        .input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #9ca3af; /* gray-400 */
+        }
+        .text-input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem; /* pl-12, pr-4, py-3.5 */
+            border-radius: 0.75rem; /* xl */
+            border: 1px solid var(--color-input-border);
+            background-color: var(--color-input-bg);
+            color: var(--color-text-primary);
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        .text-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--color-accent);
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 0.875rem 1.25rem; /* px-5 py-3.5 */
+            border-radius: 0.75rem;
+            background-color: var(--color-button-dark);
+            color: white;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: none;
+        }
+        .submit-button:hover {
+            background-color: var(--color-button-dark-hover);
+        }
+        .submit-button:active {
+             background-color: black;
+        }
+        .submit-button:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--color-text-primary), 0 0 0 4px white;
+            transition: all 0.1s;
+        }
+        
+        html[data-theme='dark'] .submit-button:active {
+             background-color: #1e3a8a; /* blue-800 */
+        }
+        
+        /* Error and Processing */
+        .error-message {
+            color: #ef4444; /* red-500 */
+            font-size: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .processing-title {
+            font-size: 1.5rem; /* 2xl */
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 1rem;
+        }
+        .loader-icon {
+            width: 3rem;
+            height: 3rem;
+            color: #3b82f6; /* blue-500 */
+            margin: 0 auto 1rem auto;
+        }
+        .processing-text {
+            color: var(--color-text-secondary);
+        }
+        
+        /* Chatbot Component */
+        .chat-container {
+            width: 100%;
+            max-width: 600px; /* max-w-2xl */
+            margin: auto;
+            background-color: var(--color-card-bg);
+            border-radius: 1rem;
+            border: 1px solid var(--color-border);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 90vh;
+            max-height: 700px;
+        }
+
+        @media (min-width: 768px) { /* md breakpoint */
+            .chat-container {
+                height: 85vh;
+            }
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1rem; /* py-3 px-4 */
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .flex-center-gap-3 {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .flex-center-gap-2 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chat-logo-icon {
+            width: 2.75rem; /* w-11 */
+            height: 2.75rem; /* h-11 */
+            border-radius: 0.5rem; /* lg */
+            background: linear-gradient(to bottom right, #3b82f6, #4f46e5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.25rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chat-header-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--color-text-primary);
+        }
+        
+        .chat-header-subtitle {
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+            max-width: 200px;
+        }
+        @media (min-width: 640px) { /* sm breakpoint */
+            .chat-header-subtitle {
+                max-width: 384px; /* sm:max-w-xs */
+            }
+        }
+
+        .thinking-text {
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+        }
+
+        .clear-button {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.15s;
+            border: none;
+            background: none;
+        }
+        .clear-button:hover {
+            background-color: rgba(243, 244, 246, 1); /* gray-100 */
+        }
+        html[data-theme='dark'] .clear-button:hover {
+            background-color: rgba(55, 65, 81, 1); /* gray-700 */
+        }
+
+        .chat-body {
+            flex: 1 1 0%;
+            padding: 1rem;
+            overflow-y: auto;
+            background-color: var(--color-chat-bg);
+        }
+        @media (min-width: 640px) { /* sm breakpoint */
+            .chat-body {
+                padding: 1.5rem;
+            }
+        }
+
+        .message-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem; /* space-y-5 */
+        }
+
+        .message-row {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-end;
+        }
+        .user-message-row { justify-content: flex-end; }
+        .assistant-message-row { justify-content: flex-start; }
+
+        .assistant-avatar {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 9999px;
+            background: linear-gradient(to bottom right, #3b82f6, #4f46e5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.875rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .message-bubble {
+            max-width: 85%;
+            padding: 0.75rem;
+            text-align: left;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        
+        .user-bubble {
+            background-color: #2563eb; /* blue-600 */
+            color: white;
+            border-radius: 1rem;
+            border-bottom-right-radius: 0;
+        }
+        
+        .assistant-bubble {
+            background-color: #f3f4f6; /* gray-100 */
+            color: #1f2937; /* gray-800 */
+            border-radius: 1rem;
+            border-bottom-left-radius: 0;
+        }
+        
+        html[data-theme='dark'] .assistant-bubble {
+            background-color: #374151; /* gray-700 */
+            color: #e5e7eb; /* gray-200 */
+        }
+
+        /* --- MessageContent formatting --- */
+        .mc-content { white-space: normal; }
+        .mc-paragraph { margin: 0.25rem 0; }
+        .mc-list { margin: 0.25rem 0 0.25rem 1rem; padding-left: 1rem; }
+        .mc-list li { margin: 0.15rem 0; }
+        .mc-list li::marker { color: var(--color-accent); }
+
+        /* Sources chips */
+        .sources-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.375rem;
+            margin-top: 0.5rem;
+        }
+        .source-chip {
+            display: inline-flex;
+            align-items: center;
+            max-width: 100%;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            background-color: rgba(59, 130, 246, 0.1);
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 0.75rem;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .source-chip:hover { background-color: rgba(59, 130, 246, 0.18); }
+        html[data-theme='dark'] .source-chip {
+            background-color: rgba(96, 165, 250, 0.1);
+            color: #93c5fd;
+            border-color: rgba(96, 165, 250, 0.35);
+        }
+
+        /* App footer */
+        .app-footer {
+            position: absolute;
+            bottom: 0.5rem;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+            opacity: 0.85;
+            padding: 0 0.75rem;
+            pointer-events: none; /* avoid interfering with inputs */
+        }
+        .app-footer .footer-note { margin: 0; }
+        .app-footer .footer-credit { margin: 0.15rem 0 0; }
+
+        .chat-footer {
+            padding: 1rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .chat-input {
+            flex: 1 1 0%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            border: 1px solid var(--color-input-border);
+            background-color: var(--color-input-bg);
+            color: var(--color-text-primary);
+            font-size: 0.875rem;
+            transition: all 0.2s;
+        }
+        .chat-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--color-accent);
+        }
+
+        .send-button {
+            padding: 0.75rem;
+            border-radius: 0.75rem;
+            background-color: var(--color-button-dark);
+            color: white;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: none;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+        .send-button:hover:not(:disabled) {
+            background-color: var(--color-button-dark-hover);
+        }
+        .send-button:active:not(:disabled) {
+            background-color: black;
+        }
+        .send-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        html[data-theme='dark'] .send-button:active:not(:disabled) {
+            background-color: #1e3a8a; /* blue-800 */
+        }
+
+
+        /* --- Typing Indicator Styles --- */
+/* --- Typing Indicator Styles (Updated Classes) --- */
+
+li.chat-message-row.bot-row.processing {
+    display: flex;
+}
+
+.typing-indicator-bubble {
+  padding: 12px 15px;
+  box-shadow: unset;
+}
+
+.typing-indicator-wrapper { /* Replaces .typing-indicator */
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 40px;
+}
+
+.typing-dot { /* Replaces .dot */
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-accent);
+  border-radius: 50%;
+  display: block;
+  opacity: 0.4;
+  animation: bubble-bounce 1.4s infinite ease-in-out;
+}
+
+/* Apply different delays to the dots for sequential bouncing */
+.dot-2 { 
+  animation-delay: 0.2s;
+}
+
+.dot-3 {
+  animation-delay: 0.4s;
+}
+
+/* The @keyframes animation remains the same */
+@keyframes bubble-bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+
+/* --- New CSS for Response Time Display --- */
+
+.chat-footer-content {
+    /* To ensure the response time text is positioned correctly */
+    position: relative; 
+    width: 100%;
+}
+
+.response-time-text {
+    position: absolute;
+    bottom: 100%; /* Position above the input field */
+    left: 20px; /* Align with the input field */
+    margin-bottom: 5px;
+    font-size: 0.75rem; /* Small font size */
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface);
+    padding: 3px 8px;
+    border-radius: 4px;
+    opacity: 0.9;
+    /* Optional: Small transition for a smooth look */
+    transition: opacity 0.2s;
+    /* Ensure it doesn't overlap the input on smaller screens */
+    max-width: calc(100% - 40px); 
+    white-space: nowrap;
+}
+
+/* --- Response Time Badge inside Bot Bubble --- */
+.response-time-badge {
+  display: block; /* Ensures it starts on a new line */
+  margin-top: 5px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--color-text-secondary); /* Use secondary color for subtle text */
+  opacity: 0.8;
+  text-align: right; /* Align to the right side of the bubble */
+  padding-top: 5px;
+  /* Use a subtle line to separate it from the main text */
+  border-top: 1px solid rgba(0, 0, 0, 0.05); 
+}
+
+/* Dark mode specific border adjustment */
+[data-theme='dark'] .response-time-badge {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* --- New/Modified CSS for Response Footer --- */
+
+/* 1. New Container for URL and Time */
+.message-footer-info {
+  display: flex;
+  justify-content: space-between; /* Pushes URL to left, Time to right */
+  align-items: center;
+  margin-top: 5px;
+  padding-top: 5px;
+  /* Use a subtle line to separate it from the main text */
+  border-top: 1px solid rgba(0, 0, 0, 0.05); 
+}
+
+/* Dark mode specific border adjustment */
+[data-theme='dark'] .message-footer-info {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 2. Style for the Website URL Badge (Left) */
+.website-url-badge {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    opacity: 0.8;
+    /* Optional: Limit width to prevent long URLs from pushing the time out */
+    max-width: 60%; 
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 3. Style for the Response Time Badge (Right) */
+.response-time-badge {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  opacity: 0.8;
+  /* Remove display: block, margin-top, padding-top, and border-top 
+     from the old response-time-badge CSS if they exist, 
+     as they are now handled by .message-footer-info */
+}
