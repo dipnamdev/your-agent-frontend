@@ -84,7 +84,7 @@ function WelcomeScreen({ onComplete }) {
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 3000000);
-      const res = await fetch(' http://56.228.6.166:8000/process_site', {
+      const res = await fetch(' https://untestifying-inadvertent-dagmar.ngrok-free.dev/process_site', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -405,7 +405,7 @@ const handleSendMessage = async (e) => {
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 60000);
-    const res = await fetch(' http://56.228.6.166:8000/answer', {
+    const res = await fetch(' https://untestifying-inadvertent-dagmar.ngrok-free.dev/answer', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question: trimmedInput, url: websiteUrl }),
